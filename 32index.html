@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Speed Test (Demo)</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#0f172a;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:420px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.speed-circle{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:10px solid #334155;
+    margin:20px auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:32px;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#22c55e;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+.info{
+    margin-top:20px;
+    line-height:1.8;
+    background:#334155;
+    padding:15px;
+    border-radius:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Internet Speed Test</h2>
+
+    <div class="speed-circle" id="speed">
+        0 Mbps
+    </div>
+
+    <button onclick="startTest()">
+        Start Test
+    </button>
+
+    <div class="info" id="info">
+
+        Download: 0 Mbps <br>
+        Upload: 0 Mbps <br>
+        Ping: 0 ms
+
+    </div>
+
+</div>
+
+<script>
+
+function startTest(){
+
+    let speed =
+    document.getElementById("speed");
+
+    let info =
+    document.getElementById("info");
+
+    let current = 0;
+
+    let interval =
+    setInterval(() => {
+
+        current += Math.floor(Math.random() * 15);
+
+        speed.innerHTML =
+        current + " Mbps";
+
+        if(current >= 100){
+
+            clearInterval(interval);
+
+            let download =
+            Math.floor(Math.random() * 150);
+
+            let upload =
+            Math.floor(Math.random() * 80);
+
+            let ping =
+            Math.floor(Math.random() * 40);
+
+            speed.innerHTML =
+            download + " Mbps";
+
+            info.innerHTML = `
+                Download: ${download} Mbps <br>
+                Upload: ${upload} Mbps <br>
+                Ping: ${ping} ms
+            `;
+        }
+
+    },100);
+}
+
+</script>
+
+</body>
+</html>
